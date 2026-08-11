@@ -1,0 +1,46 @@
+﻿IdEquipe;IdUnidade;TipoLogistica;Componente;DtReferencia;Valor
+1;1;Interna;Remuneração;2026-04-01;61411,78597
+1;1;Interna;Benefícios;2026-04-01;3122,500737
+1;1;Interna;Despesa;2026-04-01;21689,650991
+1;1;Externa;Remuneração;2026-04-01;37055,391844
+1;1;Externa;Despesa;2026-04-01;85980,597281
+2;1;Interna;Remuneração;2026-04-01;95510,436797
+2;1;Interna;Benefícios;2026-04-01;4856,2569
+2;1;Interna;Despesa;2026-04-01;33732,743762
+2;1;Externa;Remuneração;2026-04-01;57630,251341
+2;1;Externa;Despesa;2026-04-01;133720,983239
+3;1;Interna;Remuneração;2026-04-01;88656,121614
+3;1;Interna;Benefícios;2026-04-01;4507,747181
+3;1;Interna;Despesa;2026-04-01;31311,910338
+3;1;Externa;Remuneração;2026-04-01;53494,411112
+3;1;Externa;Despesa;2026-04-01;124124,484715
+4;1;Interna;Remuneração;2026-04-01;75370,364996
+4;1;Interna;Benefícios;2026-04-01;3832,228888
+4;1;Interna;Despesa;2026-04-01;26619,595668
+4;1;Externa;Remuneração;2026-04-01;45477,88937
+4;1;Externa;Despesa;2026-04-01;105523,539127
+5;1;Interna;Remuneração;2026-04-01;111726,542341
+5;1;Interna;Benefícios;2026-04-01;5680,769666
+5;1;Interna;Despesa;2026-04-01;39460,010346
+5;1;Externa;Remuneração;2026-04-01;67414,922729
+5;1;Externa;Despesa;2026-04-01;156424,612814
+6;1;Interna;Remuneração;2026-04-01;68670,4369
+6;1;Interna;Benefícios;2026-04-01;3491,569028
+6;1;Interna;Despesa;2026-04-01;24253,28927
+6;1;Externa;Remuneração;2026-04-01;41435,205104
+6;1;Externa;Despesa;2026-04-01;96143,192824
+7;1;Interna;Remuneração;2026-04-01;4331,916532
+7;1;Interna;Benefícios;2026-04-01;220,2576
+7;1;Interna;Despesa;2026-04-01;1529,962958
+1;2;Interna;Total da linha (Filial);2026-04-01;19590,285472
+2;2;Interna;Total da linha (Filial);2026-04-01;14655,836347
+3;2;Interna;Total da linha (Filial);2026-04-01;25807,502628
+4;2;Interna;Total da linha (Filial);2026-04-01;23907,44278
+5;2;Interna;Total da linha (Filial);2026-04-01;27253,525004
+6;2;Interna;Total da linha (Filial);2026-04-01;5728,065861
+1;2;Externa;Total da linha (Filial);2026-04-01;37590,38766
+2;2;Externa;Total da linha (Filial);2026-04-01;28122,028674
+3;2;Externa;Total da linha (Filial);2026-04-01;49520,157823
+4;2;Externa;Total da linha (Filial);2026-04-01;45874,269845
+5;2;Externa;Total da linha (Filial);2026-04-01;52294,826
+6;2;Externa;Total da linha (Filial);2026-04-01;10991,172976

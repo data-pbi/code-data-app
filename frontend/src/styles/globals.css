@@ -1,0 +1,68 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Identidade Lutiner (tema do projeto_lutiner.pbip).
+   Paleta categórica validada (dataviz): claro e escuro têm passos próprios. */
+:root {
+  --background: #f4f6f6;
+  --card: #ffffff;
+  --border: #e4e4e7;
+  --foreground: #3a3a3c;
+  --muted: #ecefef;
+  --muted-foreground: #8a8a8e;
+  --primary: #45b8ac;
+  --primary-dark: #1f6b63;
+  --gold: #d4a24c;
+  --good: #2a8c82;
+  --bad: #c2553f;
+  --chart-1: #45b8ac; /* Vendas / série 1 */
+  --chart-2: #d4a24c; /* Margem / série 2 */
+  --chart-3: #3599b8;
+  --chart-4: #2e9b63;
+  --chart-5: #c2553f;
+  --chart-6: #7d74b8;
+  --wf-decrease: #b9bdbf; /* deltas do waterfall (custos), como no PBI */
+  --grid: #e4e4e7;
+}
+
+.dark {
+  --background: #16191a;
+  --card: #1f2426;
+  --border: #33393b;
+  --foreground: #e6e9e9;
+  --muted: #262c2e;
+  --muted-foreground: #9ba3a4;
+  --primary: #45b8ac;
+  --primary-dark: #6fc9bf;
+  --gold: #d4a24c;
+  --good: #3aa394;
+  --bad: #d66a54;
+  --chart-1: #1fa894;
+  --chart-2: #ba8830;
+  --chart-3: #3599b8;
+  --chart-4: #2e9b63;
+  --chart-5: #c2553f;
+  --chart-6: #7d74b8;
+  --wf-decrease: #5a6163;
+  --grid: #33393b;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+}
+
+body {
+  @apply bg-background text-foreground font-sans antialiased;
+}
+
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-thumb {
+  background: var(--border);
+  border-radius: 4px;
+}

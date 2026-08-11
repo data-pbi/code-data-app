@@ -1,0 +1,72 @@
+table fDespesaEquipe
+	lineageTag: a9fbd9e0-5c77-4f52-b97e-fc30cab4b907
+
+	column IdEquipe
+		dataType: int64
+		formatString: 0
+		lineageTag: 5609fc4e-5edb-4ef0-96fd-234a3f4ff66d
+		summarizeBy: none
+		sourceColumn: IdEquipe
+
+		annotation SummarizationSetBy = Automatic
+
+	column IdUnidade
+		dataType: int64
+		formatString: 0
+		lineageTag: fefbb45f-ddee-4c37-b4de-d9b6f0dedfdc
+		summarizeBy: none
+		sourceColumn: IdUnidade
+
+		annotation SummarizationSetBy = Automatic
+
+	column IdConta
+		dataType: string
+		lineageTag: 7a56bc63-c5f9-4b1b-ac92-1b05148b681b
+		summarizeBy: none
+		sourceColumn: IdConta
+
+		annotation SummarizationSetBy = Automatic
+
+	column TipoDespesa
+		dataType: string
+		lineageTag: d659b666-6907-4b7f-b517-27fbefdde322
+		summarizeBy: none
+		sourceColumn: TipoDespesa
+
+		annotation SummarizationSetBy = Automatic
+
+	column DtReferencia
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: a310be55-ac97-4dec-89f3-b7123fd9df81
+		summarizeBy: none
+		sourceColumn: DtReferencia
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column Valor
+		dataType: double
+		lineageTag: 647f6c7f-2fa2-4cf5-8cf8-37c02f97ca64
+		summarizeBy: sum
+		sourceColumn: Valor
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition fDespesaEquipe = m
+		mode: import
+		source =
+				let
+				  Origem = Csv.Document(File.Contents("C:\Users\DATAPBI\Documents\Code Consultoria\power bi mcp\pipeline-bi-v2\planilhas_padrao\fDespesaEquipe.csv"), [Delimiter = ";", Columns = 6, Encoding = 65001, QuoteStyle = QuoteStyle.None]),
+				  #"Cabeçalhos promovidos" = Table.PromoteHeaders(Origem, [PromoteAllScalars = true]),
+				  #"Tipo de coluna alterado" = Table.TransformColumnTypes(#"Cabeçalhos promovidos", {{"IdEquipe", Int64.Type}, {"IdUnidade", Int64.Type}, {"IdConta", type text}, {"TipoDespesa", type text}, {"DtReferencia", type date}, {"Valor", type number}})
+				in
+				  #"Tipo de coluna alterado"
+
+	annotation PBI_NavigationStepName = Navegação
+
+	annotation PBI_ResultType = Table
+

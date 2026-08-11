@@ -1,0 +1,34 @@
+table dEntidadeJuridica
+	lineageTag: ad946eeb-a488-4a65-b464-ac2b4ed7925a
+
+	column IdEntidade
+		dataType: int64
+		formatString: 0
+		lineageTag: 546f3b1d-5f87-46fb-912a-41505ced12a4
+		summarizeBy: none
+		sourceColumn: IdEntidade
+
+		annotation SummarizationSetBy = Automatic
+
+	column NomeEntidade
+		dataType: string
+		lineageTag: e48ada06-6b10-4295-a8ac-44ed79dd6e8e
+		summarizeBy: none
+		sourceColumn: NomeEntidade
+
+		annotation SummarizationSetBy = Automatic
+
+	partition dEntidadeJuridica = m
+		mode: import
+		source =
+				let
+				  Origem = Csv.Document(File.Contents("C:\Users\DATAPBI\Documents\Code Consultoria\power bi mcp\pipeline-bi-v2\planilhas_padrao\dEntidadeJuridica.csv"), [Delimiter = ";", Columns = 2, Encoding = 65001, QuoteStyle = QuoteStyle.None]),
+				  #"Cabeçalhos promovidos" = Table.PromoteHeaders(Origem, [PromoteAllScalars = true]),
+				  #"Tipo de coluna alterado" = Table.TransformColumnTypes(#"Cabeçalhos promovidos", {{"IdEntidade", Int64.Type}, {"NomeEntidade", type text}})
+				in
+				  #"Tipo de coluna alterado"
+
+	annotation PBI_ResultType = Table
+
+	annotation PBI_NavigationStepName = Navegação
+

@@ -1,0 +1,153 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.10.0/schema.json",
+  "name": "4256276146c736b223d3",
+  "position": {
+    "x": 145.69900687547747,
+    "y": 291.39801375095493,
+    "z": 1000,
+    "height": 279.66386554621846,
+    "width": 1134.3009931245224,
+    "tabOrder": 1000
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Medidas"
+                    }
+                  },
+                  "Property": "Vendas"
+                }
+              },
+              "queryRef": "_Medidas.Vendas",
+              "nativeQueryRef": "Vendas"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Medidas"
+                    }
+                  },
+                  "Property": "Margem"
+                }
+              },
+              "queryRef": "_Medidas.Margem",
+              "nativeQueryRef": "Margem"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Medidas"
+                    }
+                  },
+                  "Property": "Remuneração Promotores e Gestão"
+                }
+              },
+              "queryRef": "_Medidas.Remuneração Promotores e Gestão",
+              "nativeQueryRef": "Remuneração Promotores e Gestão"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Medidas"
+                    }
+                  },
+                  "Property": "Resultado Direto das Equipes"
+                }
+              },
+              "queryRef": "_Medidas.Resultado Direto das Equipes",
+              "nativeQueryRef": "Resultado Direto das Equipes"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Medidas"
+                    }
+                  },
+                  "Property": "Provisão de Perdas e Inadimplências"
+                }
+              },
+              "queryRef": "_Medidas.Provisão de Perdas e Inadimplências",
+              "nativeQueryRef": "Provisão de Perdas e Inadimplências"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Medidas"
+                    }
+                  },
+                  "Property": "Custo Logística Interna"
+                }
+              },
+              "queryRef": "_Medidas.Custo Logística Interna",
+              "nativeQueryRef": "Custo Logística Interna"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Medidas"
+                    }
+                  },
+                  "Property": "Custo Logística Externa"
+                }
+              },
+              "queryRef": "_Medidas.Custo Logística Externa",
+              "nativeQueryRef": "Custo Logística Externa"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Medidas"
+                    }
+                  },
+                  "Property": "Resultado Direto da Operação"
+                }
+              },
+              "queryRef": "_Medidas.Resultado Direto da Operação",
+              "nativeQueryRef": "Resultado Direto da Operação"
+            }
+          ]
+        }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Measure": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "_Medidas"
+                  }
+                },
+                "Property": "Vendas"
+              }
+            },
+            "direction": "Descending"
+          }
+        ]
+      }
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

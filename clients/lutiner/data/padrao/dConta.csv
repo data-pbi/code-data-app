@@ -1,0 +1,249 @@
+﻿IdConta;DescricaoConta
+210;Salários, comissões, prémios, rescisões e acordos pagos à funcionários ou repassados a terceiros
+210001;Valor líquido da folha de pagamentos
+210002;Comissões
+210003;Adiantamento de Salários
+210004;Empréstimos à funcionários
+210005;Repasses de pensões alimentícias
+210006;Repasses de empréstimos consignados
+210007;Repasses de contribuição sindical do funcionário
+210008;Restituições de empréstimos, rescisões e acordos
+210009;Rescisão Contratual
+210010;Férias
+210011;13º Salário
+210012;Acordos judiciais trabalhistas
+210013;Vale interno
+210014;Prêmios em dinheiro ou em cartão
+210015;VARIÁVEIS
+220;Encargos Sociais e Retenções
+220001;GPS e INSS
+220002;FGTS
+220003;Multa FGTS
+220004;IRR Fonte
+230;Benefícios e Convênios Funcionários
+230001;Vale Transporte
+230002;Transporte de Funcionários
+230003;Alimentação refeitório
+230004;Seguro de Vida
+230005;CONVENIO FARMACIA
+230006;CONVENIO SAUDE SINDICATO
+240;Uniformes, EPI'S e Despesas com Funcionários
+240001;Uniformes e Crachas
+240002;Equipamentos de Proteção e Segurança
+240003;Taxas Estagiários
+240004;Exames Médicos
+240005;Despesas com Recrutamento e Seleção
+240006;Custas Processuais
+240007;Contribuição Sindical Patronal
+240008;Treinamento e Desenvolvimento
+240009;Mensalidade Sindical a Recolher
+300;DESPESAS COMERCIAIS
+301020;TAXA TRADEMASTER LUTINER/SADILE
+301022;TAXA TRADEMASTER LANANDELE
+310;Despesas com Supervisores e Vendedores Funcionários
+310001;Despesas de viagens
+310002;Combustível, tranporte e alimentação
+310003;Despesas com Manutenção de Veículos Vendas
+310004;IPVA, Licenciamentos, Seguro obrigatório
+310007;Multas de trânsito
+310008;Aluguel de veículos
+310009;Seguros, Franquias e Reparos Acidentes Veículos
+320;Despesas Comerciais
+320001;Marketing (Propaganda e Publicidade)
+320002;Eventos, Treinamentos e Desenvolvimento de Vendas
+320003;Brindes
+320004;Doações
+320005;Jornal de Ofertas e Publicações
+320006;ACORDOS COMERCIAIS DIVERSOS
+320007;Representação comercial
+320008;Outras despesas
+330;Verbas e Bonificações Recebidas de Fornecedores
+330001;Através de Depósitos Bancários
+330002;Através de Descontos em Boletos de Cobrança
+330003;Através de brindes
+400;DESPESAS  LOGÍSTICA
+410;Despesas Operação Interna CD
+410001;Aquisição e Manutenção de Paletes
+410002;Materiais e Equipamentos para Embalagens
+410003;Seguro de Mercadorias
+410004;Manutenção e Consumo de Empilhadeira
+410005;Manutenção de Outras Máquinas e Equipamentos
+410006;Aluguel de Máquinas e Equipamentos
+410007;Despesas com Inventários
+410008;Lanches e Refeições Fora da Empresa e Transportes Extras
+410009;Consultorias e Assessorias Logística
+410010;Venda de papelão
+410011;Receita de descarga de mercadorias
+420;Despesas com Caminhões
+420001;Peças e M. Obra, Manut. de Caminhões
+420002;Aquisição e Recapagem de Pneus
+420003;Filtro e Óleo Lubrificante
+420004;Alinhamento e Balanceamento
+420005;IPVA, Licenciamentos, Seguro Obrigatório
+420006;Seguros e Franquias Caminhões
+420007;Custo Acidentes (Perdas e recuperaçao de caminhões)
+420008;Aquis. e Recarga de Extintores de Caminhões
+420009;Lavagem Externa
+420010;Multas de Trânsito
+420012;Serviços diversos de manutenção
+430;Despesas com Distribuição de Mercadorias
+430001;Adiantamento de Viagens
+430002;Combustíveis
+430003;Diárias e Refeições Motoristas
+430004;Pedágios e Balsas
+430005;Descarrego de Mercadorias (Chapas)
+430006;Frete Terceirizado
+430007;Seguro de Cargas e Avarias
+430008;Rastreamento e Monitoramento de Veículos
+430009;Estacionamentos
+430010;Outras despesas de Entregas
+430011;Transportes e Alimentações Extras
+440;Faltas, Avarias de Mercadorias, Perdas e Danos
+440001;Falta de Mercadoria na Entrega
+440002;Mercadorias Avariadas na Entrega
+440003;Mercadoria Avariada no CD
+440004;Ajustes de Inventários
+440005;Perdas e Danos (Furtos, Inadimplência, etc)
+500;DESPESAS COM IMÓVEIS, MÓVEIS E INSTALAÇÕES
+510;Manutenção e Conservação
+510001;Manutenção, Limpeza e Conservação Civil
+510002;Reformas e Ampliações Civil Não Imobilizadas
+510003;Manutenção Ar Condiocionado
+510004;Aquis. e Manut. Sistema Anti-Incêndio
+510005;Aluguel e Condominio
+510006;Energia Elétrica
+510007;Agua e Esgoto
+510008;Seguro Imóvel e Instalações
+510009;IPTU
+510010;Segurança Patrimonial
+600;DESPESAS ADMINISTRATIVAS E DA DIRETORIA
+610;Despesas com T.I.
+610001;Aquisição de Máquinas e Equip. de TI
+610002;Manutenção de Máquinas e Equip. de TI
+610003;Aluguel de Máquinas e Equip. de TI
+610004;Aquisição de Sistema
+610005;Manutenção de Sistema
+610006;Consultorias TI
+610007;Despesas com Treinamentos TI
+610008;Suporte Técnico, Licença e Manutenção em TI
+610009;Bens de Valores Irrelevantes
+620;Comunicação
+620001;Telefone Fixo
+620002;Telefone Móvel
+620003;Internet Site
+620004;Manutenção Instalações Telefonicas
+620005;Consultorias Comunicações
+630;Consultorias e Assesssorias
+630001;Consultoria Contábil, Fiscal e Tributaria
+630002;Consultorias e Assessorias Econômicas Financeiras
+630003;Honorários e Despesas Jurídicas
+630004;PRESTACAO SERVICOS CONTABILIDADE
+630005;CONSULTORIA E ACESSORIA ADMINISTRATIVA
+640;Materiais de Consumo Geral
+640001;Material de Escritório (TI, Impressos e Acessórios)
+640002;Água e alimentos Cantina
+640003;Materiais de Higiene, Limpeza
+640004;Móveis e Utensílios não Imobilizados
+640005;Farmárcia, Primeiros Socorros
+640006;DOACAO FORNECEDORES MATERIAL DE CONSUMO
+650;Despesas Gerais Administrativas
+650001;Contribuições à Associações de Classe
+650002;Consultas Cadastrais (Serasa e Outros)
+650003;Assinatura de Publicações Períódicas
+650004;Publicações Legais
+650005;Honorários e Despesas com Cobrança Externa
+650006;Transporte, Viagens, Hospedagem e Alimentação Externa Adm
+650007;Cartórios, Custas, Registros
+650008;Postagens (Correios, Sedex e Etc)
+650009;Eventos Administrativos (reuniões e confraternizações)
+650010;Despesas Diversas
+650011;DESPESAS DEVOLUCAO TRADEMASTER
+650016;Projetos incentivados
+660;Despesas da Diretoria
+660001;Prolabores e Retiradas
+660002;Distribuição de Lucro
+660003;INSS da diretoria
+660004;Viagens (Transporte, Hospedagem e Alimentação) da diretoria
+660005;Combustível da diretoria
+660006;Despesas Veículos da diretoria
+660007;Assistência Médica da diretoria
+660008;Financiamentos de bens ativos da Diretoria
+660009;Lucros Distribuidos
+700;FINANCIAMENTOS, RECEITAS E DESPESAS FINANCEIRAS
+710;Amortização de Empréstimos e Financiamentos
+710001;Leasing
+710002;Consórcio
+710003;Financiamento
+710004;710004
+710005;710005
+720;Receitas Financeiras
+720001;Receita Aplicações Financeiras
+720002;Juros e Multas Recebidas
+720003;Descontos Obtidos
+720004;Sobras de Caixa
+730;Tarifas e Serviços Bancários
+730001;Tarifas e Taxas Bancárias
+730002;Encargos Contas Garantidas
+730003;Juros, Multas e Correções
+730004;Juros Contratos Mutuos e Capital de Giro
+730005;Juros sobre Antecipação de Receitas (Descontos)
+730006;Juros Financiamentos e Leasing Veículos
+730007;Juros Financiamentos Imobilizações
+730008;Descontos Concedidos
+730009;IRRF s/Aplicação
+730010;I.O.F.
+730011;Faltas de Caixa
+800;DESPESAS TRIBUTÁRIAS
+820;Tributos
+820001;ICMS Normal (se não estiver no CMV)
+820002;PIS (se não estiver no CMV)
+820003;COFINS (se não estiver no CMV)
+820004;IRPJ
+820005;CSLL
+820006;Taxas (TPF, TLP, TLL, TPS)
+820007;Ibama
+820008;Inema
+820009;ICMS Antecipação Tributária
+820010;Outros Tributos Municipais
+820011;Outros Tributos Estaduais
+820012;Outros Tributos Federais
+820013;Multas S/ Infrações Fiscais
+820014;Multa Atraso Pgto Tributos
+820015;ISS sobre serviços
+820016;ICMS Antec.Trib. Parcial
+820017;Difal
+820018;ICMS ST no Estado
+820025;IR Retido
+820026;PCC Retido (PIS, COFINS e CSLL)
+820027;ISS Retido de Terceiros
+820028;IRPF sobre Mutuo
+820029;GPS / INSS de Terceiros
+820030;ICMS ADIC. FUNDO DE POBREZA
+830;Parcelamentos, Juros e Multas
+830001;Impostos Parcelados Federais
+830002;Impostos Parcelados Estaduais
+830003;Juros Multas e Correções Impostos Parcelados
+830004;Juros e Correções Impostos Vencidos
+830005;Multas Tributárias
+900;INVESTIMENTOS
+900003;VEICULOS PESADOS
+900004;Veículos leves
+900006;MAQUINAS E EQUIPAMENTOS
+910;Investimentos em Bens Ativos
+910001;Imóveis
+910002;Reformas e Ampliações Imobilizadas
+910003;Veículos Pesados
+910004;Veículos Leves
+910005;Empilhadeiras e Outros Equipamentos de Transporte
+910006;Máquinas e Equipamentos
+910007;Instalações
+910008;Móveis
+920;Outros Investimentos
+920001;Aplicações Financeiras
+100011;PIS
+100012;COFINS
+100014;IRPJ
+100015;CSLL
+302008;OUTROS TRIBUTOS MUNICIPAIS
+0;Rateio Equipe 10 (despesa compartilhada)
+SEM_DETALHE;Sem detalhe (total por equipe - Filial)

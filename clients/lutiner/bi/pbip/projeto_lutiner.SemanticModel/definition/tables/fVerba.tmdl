@@ -1,0 +1,56 @@
+table fVerba
+	lineageTag: b4fbc036-15a8-4649-b5dd-57581d559c7c
+
+	column IdEquipe
+		dataType: int64
+		formatString: 0
+		lineageTag: ea6a297c-c631-4219-bfb8-aebfac3f2ea6
+		summarizeBy: sum
+		sourceColumn: IdEquipe
+
+		annotation SummarizationSetBy = Automatic
+
+	column IdDepartamento
+		dataType: int64
+		formatString: 0
+		lineageTag: 65be994b-7cb7-4228-9f15-aeac91eb26c2
+		summarizeBy: none
+		sourceColumn: IdDepartamento
+
+		annotation SummarizationSetBy = Automatic
+
+	column DtReferencia
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 01b41bd7-4a08-4c29-8520-31e791392818
+		summarizeBy: none
+		sourceColumn: DtReferencia
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column VlrVerba
+		dataType: double
+		lineageTag: 6a198134-676f-48f2-8f8c-8cf6dd021c1b
+		summarizeBy: sum
+		sourceColumn: VlrVerba
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition fVerba = m
+		mode: import
+		source =
+				let
+				  Origem = Csv.Document(File.Contents("C:\Users\DATAPBI\Documents\Code Consultoria\power bi mcp\pipeline-bi-v2\planilhas_padrao\fVerba.csv"), [Delimiter = ";", Columns = 4, Encoding = 65001, QuoteStyle = QuoteStyle.None]),
+				  #"Cabeçalhos promovidos" = Table.PromoteHeaders(Origem, [PromoteAllScalars = true]),
+				  #"Tipo de coluna alterado" = Table.TransformColumnTypes(#"Cabeçalhos promovidos", {{"IdEquipe", Int64.Type}, {"IdDepartamento", Int64.Type}, {"DtReferencia", type date}, {"VlrVerba", type number}})
+				in
+				  #"Tipo de coluna alterado"
+
+	annotation PBI_ResultType = Table
+
+	annotation PBI_NavigationStepName = Navegação
+

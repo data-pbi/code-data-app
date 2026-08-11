@@ -1,0 +1,268 @@
+table _Medidas
+	lineageTag: 2b957057-385b-4bef-8360-53449f535fe3
+
+	/// Venda liquida total (fMargem).
+	measure Vendas = SUM ( fMargem[VlrVenda] )
+		formatString: "R$" #,0.00
+		displayFolder: Receita
+		lineageTag: 71a08ced-ca10-452d-ba8e-1de1b9aed9b5
+
+	measure 'CMV a Custo Médio' = SUM ( fMargem[VlrCMVCustoMedio] )
+		formatString: "R$" #,0.00
+		displayFolder: Custos
+		lineageTag: 9cb1ae63-383f-408f-a066-239e78eae87b
+
+	/// Responde ao filtro de dUnidade (dúvida 23): sem filtro = SUM(fVerba[VlrVerba]) direto; Matriz = [Verba Matriz]; Filial = [Verba Filial]. Resolve a Pendência 3 (aditividade Matriz+Filial=Total).
+	measure 'Verbas a Receber' =
+			VAR vUnidadeSelecionada = SELECTEDVALUE ( dUnidade[NomeUnidade] )
+			RETURN
+			SWITCH (
+			    TRUE (),
+			    vUnidadeSelecionada = "Matriz", [Verba Matriz],
+			    vUnidadeSelecionada = "Filial", [Verba Filial],
+			    SUM ( fVerba[VlrVerba] )
+			)
+		formatString: "R$" #,0.00
+		displayFolder: Custos
+		lineageTag: 1af1a0dc-9b3f-46a1-bbad-3f8fb63083d4
+
+	measure 'Impostos sobre Vendas' = SUM ( fMargem[VlrICMS] ) + SUM ( fMargem[VlrPIS] ) + SUM ( fMargem[VlrCOFINS] )
+		formatString: "R$" #,0.00
+		displayFolder: Custos
+		lineageTag: a51897da-5207-4f5d-a908-5bc128e3a33f
+
+	/// Comissao + provisao 13o (8,33%) + G9 + Ferias/Rescisoes + INSS + FGTS.
+	measure 'Remunerações c/ Encargos Vendedores' =
+			VAR vComissao = SUM ( fComissao[VlrComissao] )
+			VAR vProvisao13 = 0.0833 * vComissao
+			RETURN
+			    vComissao + vProvisao13 + SUM ( fComissao[VlrG9] ) + SUM ( fComissao[VlrFeriasRescisao] ) + SUM ( fComissao[VlrINSS] ) + SUM ( fComissao[VlrFGTS] )
+		formatString: "R$" #,0.00
+		displayFolder: Remunerações
+		lineageTag: 145e8862-6c1d-421c-b8cb-fc5aa59dc820
+
+	/// Linha 9 do DRE. Fonte: fDespesaEquipe (grao Equipe x Unidade x Conta x TipoDespesa). Substitui fDRELinha (redesenho de coesao 2026-07-03).
+	measure 'Despesas Diretas das Equipes' = CALCULATE ( SUM ( fDespesaEquipe[Valor] ), fDespesaEquipe[TipoDespesa] = "Direta" )
+		formatString: "R$" #,0.00
+		displayFolder: Despesas
+		lineageTag: 2c615f2d-7991-442c-895b-5dfbc75b5b10
+
+	/// Linha 10 do DRE. Fonte: fDespesaEquipe. Substitui fDRELinha (redesenho de coesao 2026-07-03).
+	measure 'Despesas Reembolsáveis Equipes' = CALCULATE ( SUM ( fDespesaEquipe[Valor] ), fDespesaEquipe[TipoDespesa] = "Reembolsável" )
+		formatString: "R$" #,0.00
+		displayFolder: Despesas
+		lineageTag: a6b434d3-cfb0-4240-b0d2-a0203a958be8
+
+	measure 'Impostos Pagos' = SUM ( fImpostoPago[VlrPago] )
+		formatString: "R$" #,0.00
+		displayFolder: Apoio
+		lineageTag: 62a0dc62-9503-4f46-9dca-486a1683e0ae
+
+	measure 'Juros e Descontos Financeiros' = SUM ( fFinanceiro[VlrTitulo] )
+		formatString: "R$" #,0.00
+		displayFolder: Apoio
+		lineageTag: 1589092e-5b97-4508-bdbd-4789efe51fe8
+
+	measure 'Benefício Custo Empresa' = SUM ( fBeneficio[VlrCustoEmpresa] )
+		formatString: "R$" #,0.00
+		displayFolder: Apoio
+		lineageTag: 6640adc7-a896-4b1c-b0f8-0e218c39b681
+
+	measure 'CMV com Verbas e Impostos' = [CMV a Custo Médio] - [Verbas a Receber] + [Impostos sobre Vendas]
+		formatString: "R$" #,0.00
+		displayFolder: Custos
+		lineageTag: 881682be-9f93-4fac-b84c-9194d7c230fe
+
+	/// 0,25% fixo sobre Vendas (dúvida 9).
+	measure 'Provisão de Perdas e Inadimplências' = 0.0025 * [Vendas]
+		formatString: "R$" #,0.00
+		displayFolder: Despesas
+		lineageTag: 933c9904-9af5-45ad-b66b-05ceafc98bfb
+
+	measure 'Vendas Matriz' = CALCULATE ( [Vendas], dUnidade[NomeUnidade] = "Matriz" )
+		formatString: "R$" #,0.00
+		displayFolder: Receita
+		lineageTag: 6133b866-d9a5-4462-a544-34dfa5533f18
+
+	measure 'Vendas Filial' = CALCULATE ( [Vendas], dUnidade[NomeUnidade] = "Filial" )
+		formatString: "R$" #,0.00
+		displayFolder: Receita
+		lineageTag: 81e25bc6-23e7-4ef3-96f7-d897a4ab3b7e
+
+	/// Matriz + Filial, sempre consolidado independente do filtro de Unidade.
+	measure 'Vendas Total (Grupo)' = CALCULATE ( [Vendas], ALL ( dUnidade ) )
+		formatString: "R$" #,0.00
+		displayFolder: Receita
+		lineageTag: 36025990-a6d7-4a0c-a81c-b48c4153f8a8
+
+	measure Margem = [Vendas] - [CMV com Verbas e Impostos] - [Remunerações c/ Encargos Vendedores]
+		formatString: "R$" #,0.00
+		displayFolder: Margens
+		lineageTag: b952b0b0-aa7d-406d-8b16-39878a37e681
+
+	measure '% Margem' = DIVIDE ( [Margem], [Vendas] )
+		formatString: 0.0%
+		displayFolder: Margens
+		lineageTag: 049fc975-ca4a-4021-a0e1-ec3f181862aa
+
+	/// Linha 8 do DRE. Fonte: fRemuneracaoGestao (grao Equipe x Unidade x Cargo x Componente). Substitui fDRELinha/fFolhaPromotor (redesenho de coesao 2026-07-03).
+	measure 'Remuneração Promotores e Gestão' = SUM ( fRemuneracaoGestao[Valor] )
+		formatString: "R$" #,0.00
+		displayFolder: Remunerações
+		lineageTag: 0932c49f-149e-47f3-8e14-f24b72d68cb0
+
+	/// Linha 13 do DRE. Fonte: fLogisticaRateio (grao Equipe x Unidade x TipoLogistica x Componente). Substitui fDRELinha (redesenho de coesao 2026-07-03).
+	measure 'Custo Logística Interna' = CALCULATE ( SUM ( fLogisticaRateio[Valor] ), fLogisticaRateio[TipoLogistica] = "Interna" )
+		formatString: "R$" #,0.00
+		displayFolder: Despesas\Logística
+		lineageTag: 79ff4583-6b66-4b50-92a2-f89a24841b04
+
+	/// Linha 14 do DRE. Fonte: fLogisticaRateio. Exclusao correta e da Equipe 7 (Canal Flex), ja embutida no fato (sem logica de exclusao em DAX). Substitui fDRELinha (redesenho de coesao 2026-07-03).
+	measure 'Custo Logística Externa' = CALCULATE ( SUM ( fLogisticaRateio[Valor] ), fLogisticaRateio[TipoLogistica] = "Externa" )
+		formatString: "R$" #,0.00
+		displayFolder: Despesas\Logística
+		lineageTag: 5e27bf39-a051-40a3-afa5-6e6d98b53848
+
+	/// Linha 16 do DRE. Fonte: fRateioComercial (grao Equipe x Unidade x Componente). Taxa unica aplicada a todas as 7 equipes, sem exclusao - ja embutida no fato. Substitui fDRELinha (redesenho de coesao 2026-07-03).
+	measure 'Rateio Comercial, Adm e Financeiro' = SUM ( fRateioComercial[Valor] )
+		formatString: "R$" #,0.00
+		displayFolder: Despesas\Rateio
+		lineageTag: c11edf23-41f6-445d-a375-1d3ba9a04d98
+
+	measure 'Resultado Direto das Equipes' = [Margem] - [Remuneração Promotores e Gestão] - [Despesas Diretas das Equipes] - [Despesas Reembolsáveis Equipes]
+		formatString: "R$" #,0.00
+		displayFolder: Margens
+		lineageTag: 1e79f7fb-33b3-4463-b47b-6605acaa7453
+
+	measure 'Resultado Direto da Operação' = [Resultado Direto das Equipes] - [Provisão de Perdas e Inadimplências] - [Custo Logística Interna] - [Custo Logística Externa]
+		formatString: "R$" #,0.00
+		displayFolder: Margens
+		lineageTag: 272f9ade-0fca-48ad-b6d8-3d920ab5f74f
+
+	measure 'Resultado antes IR e CSLL' = [Resultado Direto da Operação] - [Rateio Comercial, Adm e Financeiro]
+		formatString: "R$" #,0.00
+		displayFolder: Margens
+		lineageTag: 182c9152-2df5-4ca9-99fe-2fd69d2f9d47
+
+	/// Apresentacao para a cascata (waterfall). Vendas positiva; deducoes (linhas 5,6,8,9,10,12,13,14,16) negativas. Subtotais sao recalculados pelo proprio visual. Nao usar em tabelas.
+	measure 'Valor DRE 2' =
+			
+			SWITCH(
+			    SELECTEDVALUE(_LinhasDRE[Ordem]),
+			    1, [Vendas],
+			    2, [CMV a Custo Médio] * -1,
+			    3, [Verbas a Receber],
+			    4, [Impostos sobre Vendas] * -1,
+			    5, [CMV com Verbas e Impostos]  * -1,
+			    6, [Remunerações c/ Encargos Vendedores]  * -1,
+			    7, [Margem],
+			    8, [Remuneração Promotores e Gestão] * -1,
+			    9, [Despesas Diretas das Equipes] * -1,
+			    10, [Despesas Reembolsáveis Equipes] * -1,
+			    11, [Resultado Direto das Equipes],
+			    12, [Provisão de Perdas e Inadimplências],
+			    13, [Custo Logística Interna] * -1,
+			    14, [Custo Logística Externa] * -1,
+			    15, [Resultado Direto da Operação],
+			    16, [Rateio Comercial, Adm e Financeiro] * -1,
+			    17, [Resultado antes IR e CSLL]
+			)
+		formatString: "R$"\ #,0.00;-"R$"\ #,0.00;"R$"\ #,0.00
+		displayFolder: DRE Dinâmico
+		lineageTag: 02321f1f-601d-4545-8228-6eefd7a07173
+
+	measure 'Valor DRE Cascata 2' =
+			
+			VAR o = SELECTEDVALUE ( _LinhasDRE[Ordem] )
+			RETURN
+			SWITCH (
+			    TRUE (),
+			    o = 1, [Valor DRE],                                 -- Vendas: positiva
+			    o IN { 1, 3, 5, 7, 15, 17}, -1 * [Valor DRE],  -- deduções: negativas
+			    BLANK ()                                            -- subtotais/demais: em branco
+			)
+		displayFolder: DRE Dinâmico
+		lineageTag: 9b6048ba-f139-4504-8325-0bfbd53cc1e6
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'CMV Total' = [CMV a Custo Médio] - [Verbas a Receber] + [Impostos sobre Vendas] + [Remunerações c/ Encargos Vendedores]
+		displayFolder: Custos
+		lineageTag: b40b86d0-0c71-4b9c-b4d0-6efd6630c30e
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	/// Dedução (negativa) de Vendas ate a Margem: CMV com Verbas e Impostos + Remuneracoes c/ Encargos Vendedores.
+	measure 'Ded. Custos até a Margem' = -1 * ( [CMV com Verbas e Impostos] + [Remunerações c/ Encargos Vendedores] )
+		formatString: "R$"\ #,0.00;-"R$"\ #,0.00;"R$"\ #,0.00
+		displayFolder: DRE Dinâmico\Cascata
+		lineageTag: e9c6eec6-c83e-49f3-91f7-7e4ca28b606c
+
+	/// Dedução (negativa) da Margem ate o Resultado Direto das Equipes.
+	measure 'Ded. Custos das Equipes' = -1 * ( [Remuneração Promotores e Gestão] + [Despesas Diretas das Equipes] + [Despesas Reembolsáveis Equipes] )
+		formatString: "R$"\ #,0.00;-"R$"\ #,0.00;"R$"\ #,0.00
+		displayFolder: DRE Dinâmico\Cascata
+		lineageTag: 3abcfab9-c65b-4284-a215-69f0f1032e2f
+
+	/// Dedução (negativa) do Resultado das Equipes ate o Resultado da Operacao.
+	measure 'Ded. Custos da Operação' = -1 * ( [Provisão de Perdas e Inadimplências] + [Custo Logística Interna] + [Custo Logística Externa] )
+		formatString: "R$"\ #,0.00;-"R$"\ #,0.00;"R$"\ #,0.00
+		displayFolder: DRE Dinâmico\Cascata
+		lineageTag: 3aca606b-be33-4db7-a2cd-3f436ce6e3a3
+
+	/// Dedução (negativa) do Rateio Comercial, Adm e Financeiro ate o Resultado antes de IR/CSLL.
+	measure 'Ded. Rateio' = -1 * [Rateio Comercial, Adm e Financeiro]
+		formatString: "R$"\ #,0.00;-"R$"\ #,0.00;"R$"\ #,0.00
+		displayFolder: DRE Dinâmico\Cascata
+		lineageTag: 9a097a4e-6f0f-47fa-91a8-9a8c709c210b
+
+	/// Driver do waterfall do DRE. Usar com dCascataDRE[Passo] no eixo. Vendas positiva; blocos de deducao negativos; o proprio visual gera o Total = Resultado antes de IR/CSLL.
+	measure 'Valor Cascata DRE' =
+			
+			SWITCH(
+			    SELECTEDVALUE( dCascataDRE[Ordem] ),
+			    1, [Vendas],
+			    2, [Ded. Custos até a Margem],
+			    3, [Ded. Custos das Equipes],
+			    4, [Ded. Custos da Operação],
+			    5, [Ded. Rateio]
+			)
+		formatString: "R$"\ #,0.00;-"R$"\ #,0.00;"R$"\ #,0.00
+		displayFolder: DRE Dinâmico\Cascata
+		lineageTag: ac9dcf2f-acc0-4c0d-b591-137ab78830f5
+
+	/// Rateio da Verba (dúvida 23): parcela da Verba Total do depto proporcional à venda da Filial no depto. Iteração linha a linha por Departamento x Equipe (grão de fVerba).
+	measure 'Verba Filial' =
+			VAR TabelaDeptoEquipe = SUMMARIZE ( fVerba, dDepartamento[IdDepartamento], dEquipe[IdEquipe] )
+			RETURN
+			SUMX (
+			    TabelaDeptoEquipe,
+			    VAR vVerbaTotalDepto = CALCULATE ( SUM ( fVerba[VlrVerba] ) )
+			    VAR vVendaTotalDepto = CALCULATE ( SUM ( fMargem[VlrVenda] ), ALL ( dUnidade ) )
+			    VAR vVendaFilialDepto = CALCULATE ( SUM ( fMargem[VlrVenda] ), dUnidade[NomeUnidade] = "Filial" )
+			    VAR vTaxaDepto = DIVIDE ( vVerbaTotalDepto, vVendaTotalDepto, 0 )
+			    RETURN vTaxaDepto * vVendaFilialDepto
+			)
+		formatString: "R$" #,0.00
+		displayFolder: Custos
+		lineageTag: f8918227-43d8-48c1-a85d-42ecbcd4906b
+
+	/// Rateio da Verba (dúvida 23): Matriz fica com o resto da Verba Total após a parcela da Filial. Verba Filial + Verba Matriz = Verba Total (aditivo).
+	measure 'Verba Matriz' =
+			VAR vVerbaTotal = SUM ( fVerba[VlrVerba] )
+			VAR vVerbaFilial = [Verba Filial]
+			RETURN vVerbaTotal - vVerbaFilial
+		formatString: "R$" #,0.00
+		displayFolder: Custos
+		lineageTag: 97226124-2c32-4973-ac54-ea7091f72776
+
+	column Value
+		isHidden
+		lineageTag: d43a25e2-a37a-4606-851a-1705d567a949
+		isNameInferred
+		sourceColumn: [Value]
+
+	partition _Medidas = calculated
+		mode: import
+		source = {BLANK()}
+

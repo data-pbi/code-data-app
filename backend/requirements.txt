@@ -1,0 +1,10 @@
+fastapi
+uvicorn[standard]
+pandas
+pywin32
+reportlab
+openpyxl
+bcrypt
+PyJWT
+pytest
+httpx

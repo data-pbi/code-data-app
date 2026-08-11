@@ -1,0 +1,135 @@
+table fMargem
+	lineageTag: 68b1add6-98ce-41a4-923e-2eadd661ef8e
+
+	column IdEquipe
+		dataType: int64
+		formatString: 0
+		lineageTag: e32708b9-c16e-49d7-a5e3-c62f46e921a2
+		summarizeBy: none
+		sourceColumn: IdEquipe
+
+		annotation SummarizationSetBy = Automatic
+
+	column IdDepartamento
+		dataType: int64
+		formatString: 0
+		lineageTag: 8b4f1887-3316-4ab3-bdf5-ca0cfc5bdec1
+		summarizeBy: none
+		sourceColumn: IdDepartamento
+
+		annotation SummarizationSetBy = Automatic
+
+	column IdUnidade
+		dataType: int64
+		formatString: 0
+		lineageTag: 0d7fbdfc-a166-4657-b4c1-8f851398b73c
+		summarizeBy: none
+		sourceColumn: IdUnidade
+
+		annotation SummarizationSetBy = Automatic
+
+	column DtReferencia
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: d2a5b4eb-d5a0-437e-bd2b-631b44f1951d
+		summarizeBy: none
+		sourceColumn: DtReferencia
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column VlrVenda
+		dataType: double
+		lineageTag: 0e04b2c3-2be6-4ea4-a5af-1c7bcdc6b935
+		summarizeBy: sum
+		sourceColumn: VlrVenda
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column VlrCMVCustoMedio
+		dataType: double
+		lineageTag: da8e728f-16a3-4a61-8f1b-e489d07e2ada
+		summarizeBy: sum
+		sourceColumn: VlrCMVCustoMedio
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column VlrCMVBonificacao
+		dataType: double
+		lineageTag: 8195b970-1ea4-43b1-9329-bcdf84c7632f
+		summarizeBy: sum
+		sourceColumn: VlrCMVBonificacao
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column VlrLucroCustoMedio
+		dataType: double
+		lineageTag: 1af6849a-9237-419b-9e3f-e16b485488f4
+		summarizeBy: sum
+		sourceColumn: VlrLucroCustoMedio
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column VlrCustoUltimaEntrada
+		dataType: double
+		lineageTag: 31d67462-b858-4ee9-88b7-9c789fc872ae
+		summarizeBy: sum
+		sourceColumn: VlrCustoUltimaEntrada
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column VlrICMS
+		dataType: double
+		lineageTag: d71e7050-c55c-4b21-837d-dfd666169373
+		summarizeBy: sum
+		sourceColumn: VlrICMS
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column VlrPIS
+		dataType: double
+		lineageTag: f4c6f264-6de8-4d96-9c58-b1757293b754
+		summarizeBy: sum
+		sourceColumn: VlrPIS
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column VlrCOFINS
+		dataType: double
+		lineageTag: 98eccfa2-99fd-48fa-b972-e584fd6e1c67
+		summarizeBy: sum
+		sourceColumn: VlrCOFINS
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition fMargem = m
+		mode: import
+		source =
+				let
+				  Origem = Csv.Document(File.Contents("C:\Users\DATAPBI\Documents\Code Consultoria\power bi mcp\pipeline-bi-v2\planilhas_padrao\fMargem.csv"), [Delimiter = ";", Columns = 12, Encoding = 65001, QuoteStyle = QuoteStyle.None]),
+				  #"Cabeçalhos promovidos" = Table.PromoteHeaders(Origem, [PromoteAllScalars = true]),
+				  #"Tipo de coluna alterado" = Table.TransformColumnTypes(#"Cabeçalhos promovidos", {{"IdEquipe", Int64.Type}, {"IdDepartamento", Int64.Type}, {"IdUnidade", Int64.Type}, {"DtReferencia", type date}, {"VlrVenda", type number}, {"VlrCMVCustoMedio", type number}, {"VlrCMVBonificacao", type number}, {"VlrLucroCustoMedio", type number}, {"VlrCustoUltimaEntrada", type number}, {"VlrICMS", type number}, {"VlrPIS", type number}, {"VlrCOFINS", type number}})
+				in
+				  #"Tipo de coluna alterado"
+
+	annotation PBI_ResultType = Table
+
+	annotation PBI_NavigationStepName = Navegação
+

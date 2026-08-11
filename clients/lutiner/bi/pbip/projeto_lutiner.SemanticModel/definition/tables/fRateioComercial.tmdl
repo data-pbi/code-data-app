@@ -1,0 +1,64 @@
+table fRateioComercial
+	lineageTag: 937ce57b-2eb2-480d-addf-fb9584843992
+
+	column IdEquipe
+		dataType: int64
+		formatString: 0
+		lineageTag: bc05803e-1bbc-448f-996d-2b56cb84a5a3
+		summarizeBy: none
+		sourceColumn: IdEquipe
+
+		annotation SummarizationSetBy = Automatic
+
+	column IdUnidade
+		dataType: int64
+		formatString: 0
+		lineageTag: 242061a4-97de-4b20-aacf-2e6045394268
+		summarizeBy: none
+		sourceColumn: IdUnidade
+
+		annotation SummarizationSetBy = Automatic
+
+	column Componente
+		dataType: string
+		lineageTag: 3799d2e5-ef28-4ed1-ab18-195a1dba5d55
+		summarizeBy: none
+		sourceColumn: Componente
+
+		annotation SummarizationSetBy = Automatic
+
+	column DtReferencia
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 392a1d52-33d5-4267-a0f5-50aa49a40ca5
+		summarizeBy: none
+		sourceColumn: DtReferencia
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column Valor
+		dataType: double
+		lineageTag: 28cdb25b-8db2-4980-bd58-0190ba773ab0
+		summarizeBy: sum
+		sourceColumn: Valor
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition fRateioComercial = m
+		mode: import
+		source =
+				let
+				  Origem = Csv.Document(File.Contents("C:\Users\DATAPBI\Documents\Code Consultoria\power bi mcp\pipeline-bi-v2\planilhas_padrao\fRateioComercial.csv"), [Delimiter = ";", Columns = 5, Encoding = 65001, QuoteStyle = QuoteStyle.None]),
+				  #"Cabeçalhos promovidos" = Table.PromoteHeaders(Origem, [PromoteAllScalars = true]),
+				  #"Tipo de coluna alterado" = Table.TransformColumnTypes(#"Cabeçalhos promovidos", {{"IdEquipe", Int64.Type}, {"IdUnidade", Int64.Type}, {"Componente", type text}, {"DtReferencia", type date}, {"Valor", type number}})
+				in
+				  #"Tipo de coluna alterado"
+
+	annotation PBI_NavigationStepName = Navegação
+
+	annotation PBI_ResultType = Table
+

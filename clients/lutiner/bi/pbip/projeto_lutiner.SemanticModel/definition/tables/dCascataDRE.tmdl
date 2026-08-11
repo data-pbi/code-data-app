@@ -1,0 +1,31 @@
+/// Tabela de passos (disconnected) para o waterfall do DRE. Coluna Passo ordenada por Ordem. Usar com [Valor Cascata DRE].
+table dCascataDRE
+	lineageTag: f407c53e-c804-496a-aad7-ba2a125534e5
+
+	column Ordem
+		isHidden
+		lineageTag: b56200d7-87f4-4b2e-88b6-356b1620c246
+		isNameInferred
+		sourceColumn: [Ordem]
+
+	column Passo
+		lineageTag: a9857b54-0460-4bc6-901c-dc929a11bf78
+		isNameInferred
+		sourceColumn: [Passo]
+		sortByColumn: Ordem
+
+	partition dCascataDRE = calculated
+		mode: import
+		source =
+				DATATABLE(
+				    "Ordem", INTEGER,
+				    "Passo", STRING,
+				    {
+				        {1, "Vendas"},
+				        {2, "(-) Custos até a Margem"},
+				        {3, "(-) Custos das Equipes"},
+				        {4, "(-) Custos da Operação"},
+				        {5, "(-) Rateio"}
+				    }
+				)
+

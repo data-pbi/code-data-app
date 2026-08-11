@@ -1,0 +1,148 @@
+relationship AutoDetected_a1a50005-9575-48b0-ab37-366b17b1a301
+	fromColumn: fBeneficio.IdBeneficio
+	toColumn: dBeneficio.IdBeneficio
+
+relationship AutoDetected_ab233e11-bb52-4bb6-88ce-1ab7d087a173
+	fromColumn: fBeneficio.IdCentroCusto
+	toColumn: dCentroCusto.IdCentroCusto
+
+relationship AutoDetected_ed3e84be-06e3-491e-946b-513e04ceac78
+	fromColumn: fBeneficio.IdUnidade
+	toColumn: dUnidade.IdUnidade
+
+relationship AutoDetected_b5c45fbb-4ff0-4556-8c36-17409139ec5b
+	fromColumn: fComissao.IdEquipe
+	toColumn: dEquipe.IdEquipe
+
+relationship AutoDetected_9050598a-a06a-4a1f-8891-17f45f625ffb
+	fromColumn: fComissao.IdUnidade
+	toColumn: dUnidade.IdUnidade
+
+relationship AutoDetected_9ca47bd7-c64e-43b1-8dc2-15a7fa6b68be
+	fromColumn: fDespesa.IdCentroCusto
+	toColumn: dCentroCusto.IdCentroCusto
+
+relationship AutoDetected_befb11f6-fac5-4f77-8c6e-e18397f13fad
+	fromColumn: fDespesa.IdConta
+	toColumn: dConta.IdConta
+
+relationship AutoDetected_b30bd25a-1328-4fa2-a15b-463ebbf95a90
+	fromColumn: fDespesa.IdUnidade
+	toColumn: dUnidade.IdUnidade
+
+relationship AutoDetected_059e3e34-9fcd-460f-b88a-cfb0e623ed57
+	fromColumn: fFinanceiro.IdEntidade
+	toColumn: dEntidadeJuridica.IdEntidade
+
+relationship AutoDetected_8c7da08d-771d-4afa-ad41-76bf3effa399
+	fromColumn: fFinanceiro.IdUnidade
+	toColumn: dUnidade.IdUnidade
+
+relationship AutoDetected_e6f7a32c-4958-4569-8895-74867f8570fb
+	fromColumn: fImpostoPago.IdConta
+	toColumn: dConta.IdConta
+
+relationship AutoDetected_1764b257-43f7-4081-926e-dd19e1ac5b4c
+	fromColumn: fImpostoPago.IdEntidade
+	toColumn: dEntidadeJuridica.IdEntidade
+
+relationship AutoDetected_b3472721-01bb-46b0-899c-d03ebaad8aba
+	fromColumn: fMargem.IdDepartamento
+	toColumn: dDepartamento.IdDepartamento
+
+relationship AutoDetected_f81faa92-4bb2-40be-9c10-084b73acb6e2
+	fromColumn: fMargem.IdEquipe
+	toColumn: dEquipe.IdEquipe
+
+relationship AutoDetected_8acb6499-cc7f-4d5c-af06-73cdd67591b3
+	fromColumn: fMargem.IdUnidade
+	toColumn: dUnidade.IdUnidade
+
+relationship AutoDetected_0c7d9f17-c398-46c2-9fa5-4707132d0dde
+	fromColumn: fVerba.IdDepartamento
+	toColumn: dDepartamento.IdDepartamento
+
+relationship AutoDetected_09bef6e8-9ef1-4c25-81b2-8a6d2f819a94
+	fromColumn: fVerba.IdEquipe
+	toColumn: dEquipe.IdEquipe
+
+relationship fMargem_DtReferencia_dCalendario
+	fromColumn: fMargem.DtReferencia
+	toColumn: dCalendario.DtCompleta
+
+relationship fVerba_DtReferencia_dCalendario
+	fromColumn: fVerba.DtReferencia
+	toColumn: dCalendario.DtCompleta
+
+relationship fComissao_DtReferencia_dCalendario
+	fromColumn: fComissao.DtReferencia
+	toColumn: dCalendario.DtCompleta
+
+relationship fBeneficio_DtReferencia_dCalendario
+	fromColumn: fBeneficio.DtReferencia
+	toColumn: dCalendario.DtCompleta
+
+relationship fDespesa_DtReferencia_dCalendario
+	fromColumn: fDespesa.DtReferencia
+	toColumn: dCalendario.DtCompleta
+
+relationship fFinanceiro_DtReferencia_dCalendario
+	fromColumn: fFinanceiro.DtReferencia
+	toColumn: dCalendario.DtCompleta
+
+relationship fImpostoPago_DtReferencia_dCalendario
+	fromColumn: fImpostoPago.DtReferencia
+	toColumn: dCalendario.DtCompleta
+
+relationship AutoDetected_7b1e483c-40dd-43d3-94c8-42e849b1a078
+	fromColumn: fDespesaEquipe.IdEquipe
+	toColumn: dEquipe.IdEquipe
+
+relationship AutoDetected_c57e85d4-0b3f-4253-9c1c-d250d010fbb9
+	fromColumn: fDespesaEquipe.IdUnidade
+	toColumn: dUnidade.IdUnidade
+
+relationship AutoDetected_d35b5503-c6c8-43b5-b5a3-8e0db93a4341
+	fromColumn: fLogisticaRateio.IdEquipe
+	toColumn: dEquipe.IdEquipe
+
+relationship AutoDetected_b5ebb012-da33-4b16-8ce4-c5cc16ff79be
+	fromColumn: fLogisticaRateio.IdUnidade
+	toColumn: dUnidade.IdUnidade
+
+relationship AutoDetected_f70fc9a1-bca6-4ed1-ae99-d3b2d8d6de4e
+	fromColumn: fRateioComercial.IdEquipe
+	toColumn: dEquipe.IdEquipe
+
+relationship AutoDetected_0d31ae0c-8f28-490f-aacc-ec924847c941
+	fromColumn: fRateioComercial.IdUnidade
+	toColumn: dUnidade.IdUnidade
+
+relationship AutoDetected_ca66f089-d52c-4cab-bf90-6ccabd05a97d
+	fromColumn: fRemuneracaoGestao.IdEquipe
+	toColumn: dEquipe.IdEquipe
+
+relationship AutoDetected_82c05d3e-852c-43b5-9e47-70dcb716c1dc
+	fromColumn: fRemuneracaoGestao.IdUnidade
+	toColumn: dUnidade.IdUnidade
+
+relationship fDespesaEquipe_IdConta_dConta
+	fromColumn: fDespesaEquipe.IdConta
+	toColumn: dConta.IdConta
+
+relationship fRemuneracaoGestao_DtReferencia_dCalendario
+	fromColumn: fRemuneracaoGestao.DtReferencia
+	toColumn: dCalendario.DtCompleta
+
+relationship fDespesaEquipe_DtReferencia_dCalendario
+	fromColumn: fDespesaEquipe.DtReferencia
+	toColumn: dCalendario.DtCompleta
+
+relationship fLogisticaRateio_DtReferencia_dCalendario
+	fromColumn: fLogisticaRateio.DtReferencia
+	toColumn: dCalendario.DtCompleta
+
+relationship fRateioComercial_DtReferencia_dCalendario
+	fromColumn: fRateioComercial.DtReferencia
+	toColumn: dCalendario.DtCompleta
+

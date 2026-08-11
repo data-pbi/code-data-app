@@ -1,0 +1,116 @@
+table fComissao
+	lineageTag: 6934b8f7-f19d-4a16-8f2a-1b6069077900
+
+	column IdEquipe
+		dataType: int64
+		formatString: 0
+		lineageTag: 537ff40b-181c-4c5d-900d-13b9d10d1a15
+		summarizeBy: none
+		sourceColumn: IdEquipe
+
+		annotation SummarizationSetBy = Automatic
+
+	column IdUnidade
+		dataType: int64
+		formatString: 0
+		lineageTag: 59fdc504-1add-441e-b3d7-42a217581422
+		summarizeBy: none
+		sourceColumn: IdUnidade
+
+		annotation SummarizationSetBy = Automatic
+
+	column DtReferencia
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: fd1739db-6f40-4b5a-bcce-06406d20e050
+		summarizeBy: none
+		sourceColumn: DtReferencia
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column VlrBaseComissao
+		dataType: double
+		lineageTag: 020836c8-1cfa-4ae7-8fb1-8578f3640d76
+		summarizeBy: sum
+		sourceColumn: VlrBaseComissao
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column VlrComissao
+		dataType: double
+		lineageTag: c2ee11d2-37c2-4ac3-ad97-554f44e0c1f2
+		summarizeBy: sum
+		sourceColumn: VlrComissao
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column VlrCMV
+		dataType: double
+		lineageTag: 650fa248-f929-41d8-90d1-6ee3ca689b54
+		summarizeBy: sum
+		sourceColumn: VlrCMV
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column VlrG9
+		dataType: double
+		lineageTag: f4a57197-fdb3-4d11-887e-ab2935cf442e
+		summarizeBy: sum
+		sourceColumn: VlrG9
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column VlrFeriasRescisao
+		dataType: double
+		lineageTag: 55d9767e-a6bf-4607-9dd1-7d2ccddc21e1
+		summarizeBy: sum
+		sourceColumn: VlrFeriasRescisao
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column VlrINSS
+		dataType: double
+		lineageTag: 1ebcb58f-f7b3-4eb6-9cb8-d43721d44513
+		summarizeBy: sum
+		sourceColumn: VlrINSS
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column VlrFGTS
+		dataType: double
+		lineageTag: 3dd164ee-8548-4eba-a117-1bf477b4b529
+		summarizeBy: sum
+		sourceColumn: VlrFGTS
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition fComissao = m
+		mode: import
+		source =
+				let
+				  Origem = Csv.Document(File.Contents("C:\Users\DATAPBI\Documents\Code Consultoria\power bi mcp\pipeline-bi-v2\planilhas_padrao\fComissao.csv"), [Delimiter = ";", Columns = 10, Encoding = 65001, QuoteStyle = QuoteStyle.None]),
+				  #"Cabeçalhos promovidos" = Table.PromoteHeaders(Origem, [PromoteAllScalars = true]),
+				  #"Tipo de coluna alterado" = Table.TransformColumnTypes(#"Cabeçalhos promovidos", {{"IdEquipe", Int64.Type}, {"IdUnidade", Int64.Type}, {"DtReferencia", type date}, {"VlrBaseComissao", type number}, {"VlrComissao", type number}, {"VlrCMV", type number}, {"VlrG9", type number}, {"VlrFeriasRescisao", type number}, {"VlrINSS", type number}, {"VlrFGTS", type number}})
+				in
+				  #"Tipo de coluna alterado"
+
+	annotation PBI_ResultType = Table
+
+	annotation PBI_NavigationStepName = Navegação
+

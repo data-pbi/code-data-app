@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "Report",
+    "displayName": "projeto_lutiner"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "f48d1a3b-bf87-4984-9910-ae51316798d9"
+  }
+}

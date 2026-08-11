@@ -1,0 +1,39 @@
+model Model
+	culture: pt-BR
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	sourceQueryCulture: pt-BR
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+annotation __PBI_TimeIntelligenceEnabled = 1
+
+annotation PBI_QueryOrder = ["dBeneficio","dCalendario","dCentroCusto","dConta","dDepartamento","dEntidadeJuridica","dEquipe","dUnidade","fBeneficio","fComissao","fDespesa","fFinanceiro","fImpostoPago","fMargem","fVerba","fDespesaEquipe","fLogisticaRateio","fRateioComercial","fRemuneracaoGestao"]
+
+annotation PBI_ProTooling = ["MCP-PBIModeling","DevMode"]
+
+ref table dBeneficio
+ref table dCalendario
+ref table dCentroCusto
+ref table dConta
+ref table dDepartamento
+ref table dEntidadeJuridica
+ref table dEquipe
+ref table dUnidade
+ref table fBeneficio
+ref table fComissao
+ref table fDespesa
+ref table fFinanceiro
+ref table fImpostoPago
+ref table fMargem
+ref table fVerba
+ref table _Medidas
+ref table fDespesaEquipe
+ref table fLogisticaRateio
+ref table fRateioComercial
+ref table fRemuneracaoGestao
+ref table _LinhasDRE
+ref table dCascataDRE
+
+ref cultureInfo pt-BR
+

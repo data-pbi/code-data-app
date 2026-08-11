@@ -1,0 +1,34 @@
+table dDepartamento
+	lineageTag: 10fa9cf7-7658-40a5-9b87-3b8552573868
+
+	column IdDepartamento
+		dataType: int64
+		formatString: 0
+		lineageTag: 69bdb2dc-1edd-4a71-9521-904de00f33d6
+		summarizeBy: none
+		sourceColumn: IdDepartamento
+
+		annotation SummarizationSetBy = Automatic
+
+	column NomeDepartamento
+		dataType: string
+		lineageTag: d6c0f1c2-c72b-469d-b3c0-a6cefc99a0b1
+		summarizeBy: none
+		sourceColumn: NomeDepartamento
+
+		annotation SummarizationSetBy = Automatic
+
+	partition dDepartamento = m
+		mode: import
+		source =
+				let
+				  Origem = Csv.Document(File.Contents("C:\Users\DATAPBI\Documents\Code Consultoria\power bi mcp\pipeline-bi-v2\planilhas_padrao\dDepartamento.csv"), [Delimiter = ";", Columns = 2, Encoding = 65001, QuoteStyle = QuoteStyle.None]),
+				  #"Cabeçalhos promovidos" = Table.PromoteHeaders(Origem, [PromoteAllScalars = true]),
+				  #"Tipo de coluna alterado" = Table.TransformColumnTypes(#"Cabeçalhos promovidos", {{"IdDepartamento", Int64.Type}, {"NomeDepartamento", type text}})
+				in
+				  #"Tipo de coluna alterado"
+
+	annotation PBI_ResultType = Table
+
+	annotation PBI_NavigationStepName = Navegação
+

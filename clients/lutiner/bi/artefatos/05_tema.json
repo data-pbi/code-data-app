@@ -1,0 +1,195 @@
+{
+  "name": "Tema Lutiner",
+  "dataColors": [
+    "#45B8AC",
+    "#3A3A3C",
+    "#D4A24C",
+    "#8A8A8E",
+    "#1F6B63",
+    "#C4C4C8",
+    "#6FC9BF",
+    "#5A5A5E"
+  ],
+  "good": "#2A8C82",
+  "neutral": "#8A8A8E",
+  "bad": "#C2553F",
+  "minimum": "#C2553F",
+  "center": "#F4F6F6",
+  "maximum": "#2A8C82",
+  "background": "#FFFFFF",
+  "backgroundLight": "#F4F6F6",
+  "backgroundNeutral": "#C4C4C8",
+  "foreground": "#3A3A3C",
+  "foregroundNeutralSecondary": "#8A8A8E",
+  "foregroundNeutralTertiary": "#C4C4C8",
+  "tableAccent": "#45B8AC",
+  "textClasses": {
+    "title": {
+      "fontFace": "Segoe UI Semibold",
+      "fontSize": 16,
+      "color": "#3A3A3C",
+      "fontWeight": "semibold"
+    },
+    "header": {
+      "fontFace": "Segoe UI Semibold",
+      "fontSize": 12,
+      "color": "#3A3A3C",
+      "fontWeight": "semibold"
+    },
+    "label": {
+      "fontFace": "Segoe UI",
+      "fontSize": 9,
+      "color": "#3A3A3C"
+    },
+    "callout": {
+      "fontFace": "Segoe UI Semibold",
+      "fontSize": 32,
+      "color": "#1F6B63",
+      "fontWeight": "semibold"
+    }
+  },
+  "visualStyles": {
+    "*": {
+      "*": {
+        "background": [
+          {
+            "show": true,
+            "color": {
+              "solid": {
+                "color": "#FFFFFF"
+              }
+            },
+            "transparency": 0
+          }
+        ],
+        "border": [
+          {
+            "show": true,
+            "color": {
+              "solid": {
+                "color": "#E4E4E7"
+              }
+            },
+            "radius": 6
+          }
+        ],
+        "dropShadow": [
+          {
+            "show": false
+          }
+        ],
+        "visualHeader": [
+          {
+            "show": true,
+            "background": {
+              "solid": {
+                "color": "#FFFFFF"
+              }
+            },
+            "foreground": {
+              "solid": {
+                "color": "#3A3A3C"
+              }
+            },
+            "transparency": 0
+          }
+        ],
+        "title": [
+          {
+            "show": true,
+            "fontColor": {
+              "solid": {
+                "color": "#3A3A3C"
+              }
+            },
+            "background": {
+              "solid": {
+                "color": "#FFFFFF"
+              }
+            },
+            "alignment": "left",
+            "fontSize": 12,
+            "fontFamily": "Segoe UI Semibold",
+            "titleWrap": false
+          }
+        ],
+        "subTitle": [
+          {
+            "show": true,
+            "fontColor": {
+              "solid": {
+                "color": "#8A8A8E"
+              }
+            },
+            "alignment": "left",
+            "fontSize": 9,
+            "fontFamily": "Segoe UI"
+          }
+        ],
+        "general": [
+          {
+            "responsive": true
+          }
+        ],
+        "categoryAxis": [
+          {
+            "show": true,
+            "fontColor": {
+              "solid": {
+                "color": "#3A3A3C"
+              }
+            },
+            "fontSize": 9,
+            "fontFamily": "Segoe UI",
+            "gridlineColor": {
+              "solid": {
+                "color": "#E4E4E7"
+              }
+            }
+          }
+        ],
+        "valueAxis": [
+          {
+            "show": true,
+            "fontColor": {
+              "solid": {
+                "color": "#3A3A3C"
+              }
+            },
+            "fontSize": 9,
+            "fontFamily": "Segoe UI",
+            "gridlineColor": {
+              "solid": {
+                "color": "#E4E4E7"
+              }
+            }
+          }
+        ],
+        "legend": [
+          {
+            "show": true,
+            "fontColor": {
+              "solid": {
+                "color": "#3A3A3C"
+              }
+            },
+            "fontSize": 9,
+            "fontFamily": "Segoe UI"
+          }
+        ],
+        "labels": [
+          {
+            "show": true,
+            "color": {
+              "solid": {
+                "color": "#3A3A3C"
+              }
+            },
+            "fontSize": 9,
+            "fontFamily": "Segoe UI"
+          }
+        ]
+      }
+    }
+  }
+}

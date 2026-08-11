@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="theme-color" content="#f4f6f6" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#16191a" media="(prefers-color-scheme: dark)" />
+    <meta
+      name="description"
+      content="Dashboard gerencial da Lutiner: KPIs, DRE, resultados por equipe e unidade, custos e geração do Resultado (Excel/PDF)."
+    />
+    <link
+      rel="icon"
+      href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0naHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmcnIHZpZXdCb3g9JzAgMCAzMiAzMic+PHJlY3Qgd2lkdGg9JzMyJyBoZWlnaHQ9JzMyJyByeD0nNycgZmlsbD0nIzFmNmI2MycvPjxyZWN0IHg9JzcnIHk9JzE3JyB3aWR0aD0nNC41JyBoZWlnaHQ9JzgnIHJ4PScxLjInIGZpbGw9JyM0NWI4YWMnLz48cmVjdCB4PScxMy43NScgeT0nMTInIHdpZHRoPSc0LjUnIGhlaWdodD0nMTMnIHJ4PScxLjInIGZpbGw9JyM3ZmQzYzknLz48cmVjdCB4PScyMC41JyB5PSc3JyB3aWR0aD0nNC41JyBoZWlnaHQ9JzE4JyByeD0nMS4yJyBmaWxsPScjZDRhMjRjJy8+PC9zdmc+"
+    />
+    <title>Dashboard Lutiner — Resultados Gerenciais</title>
+    <script>
+      // Aplica o tema salvo antes da primeira pintura, evitando o flash de
+      // tema errado. Espelha exatamente a lógica de src/context/ThemeContext.tsx.
+      (function () {
+        try {
+          var t = localStorage.getItem("lutiner-tema");
+          if (t !== "dark" && t !== "light") {
+            t = window.matchMedia("(prefers-color-scheme: dark)").matches
+              ? "dark"
+              : "light";
+          }
+          if (t === "dark") document.documentElement.classList.add("dark");
+        } catch (e) {}
+      })();
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

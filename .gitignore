@@ -1,0 +1,27 @@
+# dependencias
+node_modules/
+.venv/
+
+# builds e caches
+dist/
+build/
+.cache/
+*.tsbuildinfo
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+
+# estado de runtime e segredos (NAO versionar)
+backend/var/
+.env
+
+# Power BI (cache local de maquina)
+**/.pbi/
+
+# sistema
+Thumbs.db
+desktop.ini
+.DS_Store
+~$*
+*.log

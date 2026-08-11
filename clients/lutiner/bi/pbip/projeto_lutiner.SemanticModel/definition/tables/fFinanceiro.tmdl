@@ -1,0 +1,74 @@
+table fFinanceiro
+	lineageTag: 32322daa-be94-487a-a9eb-15d445aa06a9
+
+	column IdEntidade
+		dataType: int64
+		formatString: 0
+		lineageTag: e1468146-4562-4aab-8c2b-39289a2e2a7c
+		summarizeBy: none
+		sourceColumn: IdEntidade
+
+		annotation SummarizationSetBy = Automatic
+
+	column IdUnidade
+		dataType: int64
+		formatString: 0
+		lineageTag: e579cd33-ef10-416b-85ab-97ac6f899263
+		summarizeBy: none
+		sourceColumn: IdUnidade
+
+		annotation SummarizationSetBy = Automatic
+
+	column DtReferencia
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 4984657d-d2ca-4147-9a56-7abf8b5623e3
+		summarizeBy: none
+		sourceColumn: DtReferencia
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column QtdTitulos
+		dataType: int64
+		formatString: 0
+		lineageTag: 34cde48a-980d-4ba6-bdae-b3d0db066fe8
+		summarizeBy: sum
+		sourceColumn: QtdTitulos
+
+		annotation SummarizationSetBy = Automatic
+
+	column VlrTitulo
+		dataType: double
+		lineageTag: a4867f9c-52fb-4550-b036-a37e2e3f86b4
+		summarizeBy: sum
+		sourceColumn: VlrTitulo
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column VlrDescFin
+		dataType: int64
+		formatString: 0
+		lineageTag: 995e2291-ed33-4c6d-a697-850b4e37927d
+		summarizeBy: sum
+		sourceColumn: VlrDescFin
+
+		annotation SummarizationSetBy = Automatic
+
+	partition fFinanceiro = m
+		mode: import
+		source =
+				let
+				  Origem = Csv.Document(File.Contents("C:\Users\DATAPBI\Documents\Code Consultoria\power bi mcp\pipeline-bi-v2\planilhas_padrao\fFinanceiro.csv"), [Delimiter = ";", Columns = 6, Encoding = 65001, QuoteStyle = QuoteStyle.None]),
+				  #"Cabeçalhos promovidos" = Table.PromoteHeaders(Origem, [PromoteAllScalars = true]),
+				  #"Tipo de coluna alterado" = Table.TransformColumnTypes(#"Cabeçalhos promovidos", {{"IdEntidade", Int64.Type}, {"IdUnidade", Int64.Type}, {"DtReferencia", type date}, {"QtdTitulos", Int64.Type}, {"VlrTitulo", type number}, {"VlrDescFin", Int64.Type}})
+				in
+				  #"Tipo de coluna alterado"
+
+	annotation PBI_ResultType = Table
+
+	annotation PBI_NavigationStepName = Navegação
+

@@ -1,0 +1,85 @@
+table fBeneficio
+	lineageTag: 8b169a66-c8e8-407a-825e-5cb3284d8abd
+
+	column IdBeneficio
+		dataType: int64
+		formatString: 0
+		lineageTag: db29ab27-acbd-4186-b021-fd40488e6567
+		summarizeBy: none
+		sourceColumn: IdBeneficio
+
+		annotation SummarizationSetBy = Automatic
+
+	column IdCentroCusto
+		dataType: int64
+		formatString: 0
+		lineageTag: a4d7775f-ca69-4b49-bc1a-34649e83954e
+		summarizeBy: none
+		sourceColumn: IdCentroCusto
+
+		annotation SummarizationSetBy = Automatic
+
+	column IdUnidade
+		dataType: int64
+		formatString: 0
+		lineageTag: a471980b-efcb-4db4-9f0e-6059e233bdcb
+		summarizeBy: none
+		sourceColumn: IdUnidade
+
+		annotation SummarizationSetBy = Automatic
+
+	column DtReferencia
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: a7f32d76-b957-4b97-8b35-1050e8c31aa4
+		summarizeBy: none
+		sourceColumn: DtReferencia
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column VlrPago
+		dataType: double
+		lineageTag: a8ba5de7-f14b-463b-9088-81e8821ed19a
+		summarizeBy: sum
+		sourceColumn: VlrPago
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column VlrDescontado
+		dataType: double
+		lineageTag: 45b28e34-5b43-4d91-926f-363f678335e9
+		summarizeBy: sum
+		sourceColumn: VlrDescontado
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column VlrCustoEmpresa
+		dataType: double
+		lineageTag: be2bcead-0027-44bb-84de-077e30718015
+		summarizeBy: sum
+		sourceColumn: VlrCustoEmpresa
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition fBeneficio = m
+		mode: import
+		source =
+				let
+				  Origem = Csv.Document(File.Contents("C:\Users\DATAPBI\Documents\Code Consultoria\power bi mcp\pipeline-bi-v2\planilhas_padrao\fBeneficio.csv"), [Delimiter = ";", Columns = 7, Encoding = 65001, QuoteStyle = QuoteStyle.None]),
+				  #"Cabeçalhos promovidos" = Table.PromoteHeaders(Origem, [PromoteAllScalars = true]),
+				  #"Tipo de coluna alterado" = Table.TransformColumnTypes(#"Cabeçalhos promovidos", {{"IdBeneficio", Int64.Type}, {"IdCentroCusto", Int64.Type}, {"IdUnidade", Int64.Type}, {"DtReferencia", type date}, {"VlrPago", type number}, {"VlrDescontado", type number}, {"VlrCustoEmpresa", type number}})
+				in
+				  #"Tipo de coluna alterado"
+
+	annotation PBI_ResultType = Table
+
+	annotation PBI_NavigationStepName = Navegação
+

@@ -1,0 +1,33 @@
+table dConta
+	lineageTag: 8888672b-db16-410c-9ce3-ea00a1900eed
+
+	column IdConta
+		dataType: string
+		lineageTag: 263752bb-13a4-47ce-8a37-128ebadbf827
+		summarizeBy: none
+		sourceColumn: IdConta
+
+		annotation SummarizationSetBy = Automatic
+
+	column DescricaoConta
+		dataType: string
+		lineageTag: 3e261adf-03a4-4082-abff-fa3e62af1526
+		summarizeBy: none
+		sourceColumn: DescricaoConta
+
+		annotation SummarizationSetBy = Automatic
+
+	partition dConta = m
+		mode: import
+		source =
+				let
+				  Origem = Csv.Document(File.Contents("C:\Users\DATAPBI\Documents\Code Consultoria\power bi mcp\pipeline-bi-v2\planilhas_padrao\dConta.csv"), [Delimiter = ";", Columns = 2, Encoding = 65001, QuoteStyle = QuoteStyle.None]),
+				  #"Cabeçalhos promovidos" = Table.PromoteHeaders(Origem, [PromoteAllScalars = true]),
+				  #"Tipo de coluna alterado" = Table.TransformColumnTypes(#"Cabeçalhos promovidos", {{"IdConta", type text}, {"DescricaoConta", type text}})
+				in
+				  #"Tipo de coluna alterado"
+
+	annotation PBI_ResultType = Table
+
+	annotation PBI_NavigationStepName = Navegação
+

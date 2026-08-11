@@ -1,0 +1,119 @@
+table _LinhasDRE
+	lineageTag: d8a31be0-3744-473a-a5da-2ebfd87f12ba
+
+	measure 'Valor DRE' =
+			
+			SWITCH(
+			    SELECTEDVALUE(_LinhasDRE[Ordem]),
+			    1, [Vendas],
+			    2, [CMV a Custo Médio],
+			    3, [Verbas a Receber],
+			    4, [Impostos sobre Vendas],
+			    5, [CMV com Verbas e Impostos],
+			    6, [Remunerações c/ Encargos Vendedores],
+			    7, [Margem],
+			    8, [Remuneração Promotores e Gestão],
+			    9, [Despesas Diretas das Equipes],
+			    10, [Despesas Reembolsáveis Equipes],
+			    11, [Resultado Direto das Equipes],
+			    12, [Provisão de Perdas e Inadimplências],
+			    13, [Custo Logística Interna],
+			    14, [Custo Logística Externa],
+			    15, [Resultado Direto da Operação],
+			    16, [Rateio Comercial, Adm e Financeiro],
+			    17, [Resultado antes IR e CSLL]
+			)
+		formatString: "R$"\ #,0.00;-"R$"\ #,0.00;"R$"\ #,0.00
+		lineageTag: cb326447-ff4f-4f60-a7a7-6d66ab862765
+
+		annotation PBI_FormatHint = {"currencyCulture":"pt-BR"}
+
+	measure 'Valor DRE Matriz' =
+			
+			CALCULATE([Valor DRE], dUnidade[NomeUnidade] = "Matriz")
+		formatString: "R$"\ #,0.00;-"R$"\ #,0.00;"R$"\ #,0.00
+		lineageTag: a96731a8-f95f-4b6e-8028-788cd443cb68
+
+		annotation PBI_FormatHint = {"currencyCulture":"pt-BR"}
+
+	measure 'Valor DRE Filial' =
+			
+			CALCULATE([Valor DRE], dUnidade[NomeUnidade] = "Filial")
+		formatString: "R$"\ #,0.00;-"R$"\ #,0.00;"R$"\ #,0.00
+		lineageTag: 03d31cea-b0c0-4240-b1b9-c1accd8e3082
+
+		annotation PBI_FormatHint = {"currencyCulture":"pt-BR"}
+
+	measure 'Valor DRE Grupo' =
+			
+			CALCULATE([Valor DRE], REMOVEFILTERS(dUnidade))
+		formatString: "R$"\ #,0.00;-"R$"\ #,0.00;"R$"\ #,0.00
+		lineageTag: 00b48598-ec7b-4e37-891e-c9e7b94364be
+
+		annotation PBI_FormatHint = {"currencyCulture":"pt-BR"}
+
+	measure '% S/V (DRE Dinâmico)' =
+			
+			DIVIDE(
+			    [Valor DRE Grupo],
+			    CALCULATE( [Valor DRE Grupo], REMOVEFILTERS(_LinhasDRE), _LinhasDRE[Ordem] = 1 )
+			)
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: a00f16ca-0b57-4d57-8deb-ff0998886e48
+
+	measure 'Cor Linha' =
+			
+			SWITCH(
+			    SELECTEDVALUE( _LinhasDRE[NomeLinha] ),
+			    "Vendas", "#DDEBF7",
+			    "CMV com Verbas e Impostos", "#DDEBF7",
+			    "Margem", "#DDEBF7",
+			    "Resultado Direto das Equipes", "#DDEBF7",
+			    "Resultado Direto da Operação", "#DDEBF7",
+			    "Resultado Comercial, Adm e Financeiro", "#DDEBF7",
+			    BLANK()  -- sem cor para as demais
+			)
+		lineageTag: d49997c0-31dc-418b-8cf1-3ecb74fab604
+
+	column Ordem
+		formatString: 0
+		lineageTag: e1655773-a7ae-46ac-9342-d593bb7ac67d
+		summarizeBy: sum
+		sourceColumn: [Value1]
+
+		annotation SummarizationSetBy = Automatic
+
+	column NomeLinha
+		lineageTag: 9b466001-eeec-44d3-9a15-c85fc797bdae
+		summarizeBy: none
+		sourceColumn: [Value2]
+		sortByColumn: Ordem
+
+		annotation SummarizationSetBy = Automatic
+
+	partition _LinhasDRE = calculated
+		mode: import
+		source =
+				
+				{
+				  (1, "Vendas"),
+				  (2, "CMV a Custo Médio"),
+				  (3, "Verbas a Receber"),
+				  (4, "Impostos sobre Vendas"),
+				  (5, "CMV com Verbas e Impostos"),
+				  (6, "Remunerações c/ Encargos Vendedores"),
+				  (7, "Margem"),
+				  (8, "Remuneração Promotores e Gestão"),
+				  (9, "Despesas Diretas das Equipes"),
+				  (10, "Despesas Reembolsáveis Equipes"),
+				  (11, "Resultado Direto das Equipes"),
+				  (12, "Provisão de Perdas e Inadimplências"),
+				  (13, "Custo Logística Interna"),
+				  (14, "Custo Logística Externa"),
+				  (15, "Resultado Direto da Operação"),
+				  (16, "Rateio Comercial, Adm e Financeiro"),
+				  (17, "Resultado antes IR e CSLL")
+				}
+
+	annotation PBI_Id = 7e3f8b667dd3494886a3b66bf3ee8bb8
+
